@@ -4,8 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Josh Pugh's portfolio website featuring web development projects, skills, and contact information." />
-  <title>Josh Pugh | Portfolio</title>
+  <title>Josh Pugh | Builder of AI-powered products</title>
+  <meta name="description" content="Josh Pugh is a CS student at the University of Utah who builds AI-powered products. Looking for Summer 2027 product and software internships." />
+
+  <!-- Link previews (LinkedIn, iMessage, Slack) -->
+  <meta property="og:title" content="Josh Pugh | CS student at the University of Utah" />
+  <meta property="og:description" content="CS student at the University of Utah building AI-powered products. Looking for Summer 2027 product and software internships." />
+  <meta property="og:image" content="https://josshhp.github.io/01-prj-personal-site/img/newMe.jpg" />
+  <meta property="og:url" content="https://josshhp.github.io/01-prj-personal-site/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preload" as="image" href="img/newMe.jpg" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -14,338 +22,220 @@
   <!-- ====== NAV ====== -->
   <header class="site-header" id="top">
     <div class="container nav">
-      <a class="logo" href="#top">JoshPugh</a>
+      <a class="logo" href="#top">Josh Pugh</a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <!-- TODO: add your general (non-company-specific) resume as resume.pdf in this folder -->
+        <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a class="btn btn-small" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <!-- ====== HERO ====== -->
   <main>
+    <!-- ====== HERO ====== -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
-
-          <h1>Hey, I’m <span class="accent">Josh Pugh</span>.</h1>
+          <p class="eyebrow">CS @ University of Utah · Class of 2028</p>
+          <h1>Hey, I’m <span class="accent">Josh</span>.<br />I build AI-powered products.</h1>
 
           <p class="lead">
-            I’m a computer science student building web development projects all semester.
+            I take ideas from concept to a live product: deciding what to build, designing the AI features,
+            and shipping them. Right now I’m looking for <strong>Summer 2027 product and software internships</strong>.
           </p>
 
           <div class="hero-actions">
-            <a class="btn" href="#projects">See Projects</a>
-            <a class="btn btn-ghost" href="#about">About Me</a>
+            <a class="btn" href="#projects">See my work</a>
           </div>
-
         </div>
 
-
-        <!-- “Polaroid” card -->
-        <div class="polaroid" aria-label="Polaroid card">
+        <figure class="polaroid">
           <div class="polaroid-frame">
             <div class="polaroid-photo">
-              <img src="img/newMe.jpg" alt="Photo of Josh Pugh" class="profile-photo" width="839" height="1059" fetchpriority="high" decoding="async" />
-              <div class="photo-overlay" aria-hidden="true"></div>
+              <img src="img/newMe.jpg" alt="Josh Pugh outdoors in southern Utah" class="profile-photo" width="839" height="1059" fetchpriority="high" decoding="async" />
             </div>
-
-            <div class="polaroid-bottom">
-            </div>
+            <figcaption class="polaroid-bottom">Salt Lake City · English &amp; Spanish</figcaption>
           </div>
-
-          <div class="polaroid-caption">
-            <p class="muted">CS student at the University of Utah, learning web dev and building projects all semester.
-            </p>
-            <a class="link" href="#projects">Peek at projects →</a>
-          </div>
-        </div>
+        </figure>
       </div>
 
-      <!-- Decorative ridge at bottom of hero -->
       <div class="hero-ridge" aria-hidden="true"></div>
     </section>
 
+    <!-- ====== FEATURED PROJECTS ====== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured work</h2>
+          <p class="muted">Products I designed and built myself, from idea to launch.</p>
+        </div>
+
+        <div class="featured-grid">
+
+          <!-- Hall of You -->
+          <article class="feature-card">
+                 <img src="img/hallofyou_screenshot.jpg" alt="Screenshot of Hall of You" class="feature-image" loading="lazy" decoding="async" />
+
+            <div class="feature-body">
+              <div class="project-top">
+                <span class="badge">Live</span>
+                <span class="badge badge-soft">TypeScript · React Native Web · Postgres</span>
+              </div>
+              <h3>Hall of You</h3>
+              <p class="muted">A personal spatial museum: a private place to collect the people, places, and moments that shaped you, and share them with a link.</p>
+
+              <dl class="case">
+                <div>
+                  <dt>Key decision</dt>
+                  <dd>Made it privacy-first from day one, because people are storing personal memories. Row-level security and append-only data enforce that in the database.</dd>
+                </div>
+                <div>
+                  <dt>How I built it</dt>
+                  <dd>Defined the product and roadmap, then directed AI coding agents across a 27,000-line codebase, specifying the architecture and reviewing their code.</dd>
+                </div>
+                <div>
+                  <dt>Designing for failure</dt>
+                  <dd>Integrated four external APIs, with manual-entry fallbacks so users never hit a dead end when a lookup fails.</dd>
+                </div>
+              </dl>
+
+              <div class="project-links">
+                <!-- TODO: paste the Hall of You URL, then uncomment:
+                <a class="btn btn-small" href="PASTE-URL-HERE" target="_blank" rel="noopener noreferrer">Visit Hall of You</a> -->
+              </div>
+            </div>
+          </article>
+
+          <!-- Atlas -->
+          <article class="feature-card">
+            <img src="img/atlas_screenshot.jpg" alt="Screenshot of the Atlas travel journal map" class="feature-image feature-image-top" width="1900" height="950" loading="lazy" decoding="async" />
+
+            <div class="feature-body">
+              <div class="project-top">
+                <span class="badge">AI</span>
+                <span class="badge badge-soft">React · Supabase · OpenAI API</span>
+              </div>
+              <h3>Atlas</h3>
+              <p class="muted">A world-map travel journal built for the Handshake × OpenAI competition. Your trips and journal entries live where they happened.</p>
+
+              <dl class="case">
+                <div>
+                  <dt>The problem</dt>
+                  <dd>Travel journaling takes too much manual work: tagging locations, writing entries, finding old trips.</dd>
+                </div>
+                <div>
+                  <dt>AI features</dt>
+                  <dd>Photos place themselves on the map from EXIF data, GPT drafts journal entries, and you can search your map in plain language.</dd>
+                </div>
+                <!-- TODO: once you test it, add a result here, e.g.
+                <div><dt>What I measured</dt><dd>Photo placement was correct for X of 50 test photos…</dd></div> -->
+              </dl>
+
+              <div class="project-links">
+                <a class="btn btn-small" href="https://atlas-seven-wine.vercel.app/" target="_blank" rel="noopener noreferrer">Try Atlas</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Summix -->
+          <article class="feature-card">
+            <img src="img/summix_screenshot.jpg" alt="Screenshot of the Summix app website" class="feature-image feature-image-top" loading="lazy" decoding="async" />
+
+            <div class="feature-body">
+              <div class="project-top">
+                <span class="badge">In progress</span>
+                <span class="badge badge-soft">App + marketing site</span>
+              </div>
+              <h3>Summix</h3>
+              <p class="muted">A goal-setting app that pairs AI coaching with real accountability. I designed and built it, and use it to plan my own goals. The marketing site is live.</p>
+
+              <div class="project-links">
+                <a class="btn btn-small" href="https://www.summixapp.com/" target="_blank" rel="noopener noreferrer">Visit summixapp.com</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- ====== COURSE PROJECTS ====== -->
+        <div class="section-header section-header-sub">
+          <h3>Course projects</h3>
+          <p class="muted">Built during the Global Career Accelerator web development program.</p>
+        </div>
+
+        <div class="mini-grid">
+          <a class="mini-card" href="https://josshhp.github.io/08-prj-loreal-chatbot/" target="_blank" rel="noopener noreferrer">
+            <img src="img/lorealchatbot_screenshot.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="mini-title">L’Oréal AI Chatbot</span>
+            <span class="mini-meta">AI beauty assistant · JavaScript</span>
+          </a>
+          <a class="mini-card" href="https://josshhp.github.io/09-prj-loreal-routine-builder/" target="_blank" rel="noopener noreferrer">
+            <img src="img/LorealRoutine_screenshot.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="mini-title">L’Oréal AI Routine Builder</span>
+            <span class="mini-meta">Guided routine builder · JavaScript</span>
+          </a>
+          <a class="mini-card" href="https://josshhp.github.io/07-nasa-space-explorer/" target="_blank" rel="noopener noreferrer">
+            <img src="img/Nasa_screenshot.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="mini-title">NASA Space Explorer</span>
+            <span class="mini-meta">NASA APOD API · JavaScript</span>
+          </a>
+          <a class="mini-card" href="https://josshhp.github.io/05-cw-game-water-drop/" target="_blank" rel="noopener noreferrer">
+            <img src="img/Charitywater_screenshot.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="mini-title">charity: water Game</span>
+            <span class="mini-meta">Browser game · JavaScript</span>
+          </a>
+          <a class="mini-card" href="https://josshhp.github.io/03-prj-intel-sustainability/" target="_blank" rel="noopener noreferrer">
+            <img src="img/intel_screenshot.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="mini-title">Intel Sustainability</span>
+            <span class="mini-meta">Showcase site · HTML/CSS</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ====== ABOUT ====== -->
-    <section class="section" id="about">
+    <section class="section section-alt" id="about">
       <div class="container section-grid">
         <div>
           <h2>About</h2>
+          <p>
+            I’m a Computer Science student at the University of Utah, focused on AI and mobile, and working
+            toward a career in product management. I like the whole arc of a product: figuring out what
+            people actually need, deciding what to build, and getting it in front of them.
+          </p>
           <p class="muted">
-            Hi! I’m a CS student at the University of Utah taking a web development course. I’m learning how to build
-            modern websites and small web apps, and I’m using this site to showcase my progress. Check back soon—this
-            portfolio will keep growing as I complete new projects.
+            I spent almost three years at Salt Cycles, a bike shop in Sandy, diagnosing repairs and helping
+            customers pick gear, so I know how a small local business really runs. I then spent two years
+            volunteering full-time in Lima, Peru, leading small teams and speaking Spanish every day.
+            When I’m not building, I’m usually on a mountain bike or skis.
           </p>
         </div>
 
         <div class="card card-paper">
-          <h3>At a Glance</h3>
-          <ul class="list">
-            <li><strong>Currently learning:</strong> HTML, CSS, JavaScript</li>
-            <li><strong>Goal:</strong> Build 3+ portfolio projects</li>
-            <li><strong>Favorite style:</strong> Warm, retro, outdoors</li>
+          <h3>Toolkit</h3>
+          <ul class="toolkit">
+            <li><strong>Build</strong><span>TypeScript, React, React Native Web, JavaScript, C#, C++, Python, SQL</span></li>
+            <li><strong>AI</strong><span>OpenAI API, Anthropic API, directing AI coding agents</span></li>
+            <li><strong>Data</strong><span>Supabase, Postgres (row-level security)</span></li>
+            <li><strong>Product</strong><span>User interview planning, roadmapping, pricing models</span></li>
+            <li><strong>Languages</strong><span>English, Spanish (fluent)</span></li>
           </ul>
-          <a class="btn btn-small" href="#contact">Say hi</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== SKILLS ====== -->
-    <section class="section section-alt" id="skills">
-      <div class="container">
-        <div class="section-header">
-          <h2>Skills</h2>
-          <p class="muted">Tools I’m using on this journey.</p>
-        </div>
-
-        <div class="cards-grid">
-          <article class="card">
-            <h3>HTML</h3>
-            <p class="muted">Semantic structure & accessibility basics.</p>
-          </article>
-          <article class="card">
-            <h3>CSS</h3>
-            <p class="muted">Layout, spacing, Flexbox, Grid, responsive design.</p>
-          </article>
-          <article class="card">
-            <h3>JavaScript</h3>
-            <p class="muted">DOM, events, interactivity.</p>
-          </article>
-          <article class="card">
-            <h3>GitHub</h3>
-            <p class="muted">Version control & project sharing.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== PROJECTS ====== -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header">
-          <h2>Projects</h2>
-          <p class="muted">A few stops along the route.</p>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-card-face project-card-front">
-                <div class="project-top">
-                  <span class="badge badge-soft">HTML • CSS</span>
-                </div>
-                <h3>Intel Sustainability Projects</h3>
-                <p class="muted">A showcase website for Intel sustainability initiatives, featuring project highlights and environmental impact information.</p>
-
-                <div class="project-links">
-                  <a class="btn btn-small" href="https://josshhp.github.io/03-prj-intel-sustainability/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                </div>
-              </div>
-
-              <div class="project-card-face project-card-back">
-                <img src="img/intel_screenshot.jpg" alt="Screenshot of Intel Sustainability Projects" class="project-image" width="1902" height="957" loading="lazy" decoding="async" />
-                <div class="project-image-overlay">
-                  <p>Intel Sustainability Projects</p>
-                  <span>Hover preview</span>
-                  <div class="project-links">
-                    <a class="btn btn-small" href="https://josshhp.github.io/03-prj-intel-sustainability/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-card-face project-card-front">
-                <div class="project-top">
-                  <span class="badge badge-soft">HTML • CSS • JavaScript</span>
-                </div>
-                <h3>Charity: Water Game</h3>
-                <p class="muted">An interactive water drop game that educates players about clean water access while supporting Charity: Water's mission.</p>
-
-                <div class="project-links">
-                  <a class="btn btn-small" href="https://josshhp.github.io/05-cw-game-water-drop/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                </div>
-              </div>
-
-              <div class="project-card-face project-card-back">
-                <img src="img/Charitywater_screenshot.jpg" alt="Screenshot of Charity: Water Game" class="project-image" width="1911" height="946" loading="lazy" decoding="async" />
-                <div class="project-image-overlay">
-                  <p>Charity: Water Game</p>
-                  <span>Hover preview</span>
-                  <div class="project-links">
-                    <a class="btn btn-small" href="https://josshhp.github.io/05-cw-game-water-drop/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-card-face project-card-front">
-                <div class="project-top">
-                  <span class="badge badge-soft">HTML • CSS • JavaScript</span>
-                </div>
-                <h3>NASA Space Explorer App</h3>
-                <p class="muted">An interactive space explorer application that displays NASA's Astronomy Picture of the Day with detailed information and imagery.</p>
-
-                <div class="project-links">
-                  <a class="btn btn-small" href="https://josshhp.github.io/07-nasa-space-explorer/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                </div>
-              </div>
-
-              <div class="project-card-face project-card-back">
-                <img src="img/Nasa_screenshot.jpg" alt="Screenshot of NASA Space Explorer App" class="project-image" width="1887" height="941" loading="lazy" decoding="async" />
-                <div class="project-image-overlay">
-                  <p>NASA Space Explorer App</p>
-                  <span>Hover preview</span>
-                  <div class="project-links">
-                    <a class="btn btn-small" href="https://josshhp.github.io/07-nasa-space-explorer/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-card-face project-card-front">
-                <div class="project-top">
-                  <span class="badge badge-soft">HTML • CSS • JavaScript</span>
-                  <span class="badge">AI Chatbot</span>
-                </div>
-                <h3>L'Oreal AI Chatbot</h3>
-                <p class="muted">An AI beauty assistant chatbot that guides users through product recommendations and helpful responses in an interactive chat experience.</p>
-
-                <div class="project-links">
-                  <a class="btn btn-small" href="https://josshhp.github.io/08-prj-loreal-chatbot/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                </div>
-              </div>
-
-              <div class="project-card-face project-card-back">
-                <img src="img/lorealchatbot_screenshot.jpg" alt="Screenshot of L'Oreal AI Chatbot" class="project-image" width="1738" height="937" loading="lazy" decoding="async" />
-                <div class="project-image-overlay">
-                  <p>L'Oreal AI Chatbot</p>
-                  <span>Hover preview</span>
-                  <div class="project-links">
-                    <a class="btn btn-small" href="https://josshhp.github.io/08-prj-loreal-chatbot/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-card-face project-card-front">
-                <div class="project-top">
-                  <span class="badge badge-soft">HTML • CSS • JavaScript</span>
-                  <span class="badge">AI Routine Builder</span>
-                </div>
-                <h3>L'Oréal AI Routine Builder</h3>
-                <p class="muted">An AI-powered guided beauty routine builder that helps users explore product recommendations and assemble a personalized routine.</p>
-
-                <div class="project-links">
-                  <a class="btn btn-small" href="https://josshhp.github.io/09-prj-loreal-routine-builder/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                </div>
-              </div>
-
-              <div class="project-card-face project-card-back">
-                <img src="img/LorealRoutine_screenshot.jpg" alt="Screenshot of L'Oréal AI Routine Builder" class="project-image" width="1752" height="943" loading="lazy" decoding="async" />
-                <div class="project-image-overlay">
-                  <p>L'Oréal AI Routine Builder</p>
-                  <span>Hover preview</span>
-                  <div class="project-links">
-                    <a class="btn btn-small" href="https://josshhp.github.io/09-prj-loreal-routine-builder/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- New project card: Summix app site -->
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-card-face project-card-front">
-                <div class="project-top">
-                  <span class="badge badge-soft">App Website</span>
-                  <span class="badge">In Progress</span>
-                </div>
-                <h3>Summix App Website</h3>
-                <p class="muted">A website I built for Summix, an app I am almost done developing. This project focuses on presenting the app experience and core features clearly.</p>
-
-                <div class="project-links">
-                  <a class="btn btn-small" href="https://www.summixapp.com/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                </div>
-              </div>
-
-              <div class="project-card-face project-card-back">
-                <img src="img/summix_screenshot.jpg" alt="Screenshot of Summix app website" class="project-image" loading="lazy" decoding="async" />
-                <div class="project-image-overlay">
-                  <p>Summix App Website</p>
-                  <span>Tap to visit the live site</span>
-                  <div class="project-links">
-                    <a class="btn btn-small" href="https://www.summixapp.com/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- New project card: Atlas site -->
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-card-face project-card-front">
-                <div class="project-top">
-                  <span class="badge badge-soft">JavaScript • Vercel</span>
-                </div>
-                <h3>Atlas</h3>
-                <p class="muted">A deployed web app hosted on Vercel that allows you to track your travels with journal entries pinned to a map. Visit the live site to explore the Atlas experience.</p>
-
-                <div class="project-links">
-                  <a class="btn btn-small" href="https://atlas-seven-wine.vercel.app/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                </div>
-              </div>
-
-              <div class="project-card-face project-card-back">
-                <img src="img/atlas_screenshot.jpg" alt="Screenshot of Atlas project home page" class="project-image project-image-atlas" width="1900" height="950" loading="lazy" decoding="async" />
-                <div class="project-image-overlay">
-                  <p>Atlas Web App</p>
-                  <span>Tap to visit the live site</span>
-                  <div class="project-links">
-                    <a class="btn btn-small" href="https://atlas-seven-wine.vercel.app/" target="_blank" rel="noopener noreferrer">Live Site</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
     <!-- ====== CONTACT ====== -->
-    <section class="section section-alt" id="contact">
-      <div class="container contact-grid">
-        <div>
-          <h2>Contact</h2>
-          <p class="muted">Feel free to reach out!</p>
-
-          <div class="contact-links">
-            <a class="link" href="mailto:josh.pugh4@gmail.com">josh.pugh4@gmail.com</a>
-            <a class="link" href="https://www.linkedin.com/in/josh-pugh-699588237" target="_blank"
-              rel="noopener">
-              LinkedIn</a>
-
-            <a class="link" href="https://github.com/josshhp" target="_blank" rel="noopener">
-            GitHub</a>
-            
-
-          </div>
+    <section class="section" id="contact">
+      <div class="container contact-box">
+        <h2>Let’s talk</h2>
+        <p class="muted">I’m looking for Summer 2027 product and software internships. The fastest way to reach me is email.</p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:josh.pugh4@gmail.com">josh.pugh4@gmail.com</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/josh-pugh-699588237" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/josshhp" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </section>
@@ -354,7 +244,8 @@
   <!-- ====== FOOTER ====== -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p class="muted">© <span id="year"></span> Joshua Pugh</p>
+      <p class="muted">© <span id="year"></span> Josh Pugh</p>
+      <a class="link muted" href="#top">Back to top ↑</a>
     </div>
   </footer>
 
